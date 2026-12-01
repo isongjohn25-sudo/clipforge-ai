@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClipForge AI — Video Clipping Studio</title>
+<style>
+:root{--bg:#090d18;--panel:#111827;--panel2:#172033;--line:#263248;--muted:#93a1b7;--text:#f5f7fb;--blue:#6d7cff;--cyan:#35d4c5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -20%,#25305d 0,transparent 40%),var(--bg);color:var(--text);font:15px Inter,system-ui,Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:11px;padding:11px 15px;font-weight:700;color:white;background:linear-gradient(135deg,#6878ff,#8b5cf6)}button:disabled{opacity:.45;cursor:not-allowed}
+.wrap{max-width:1240px;margin:auto;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:34px}.brand{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:850;letter-spacing:-.5px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#6677ff,#24cdbd);display:grid;place-items:center;font-size:19px}.tag{color:#aab5ff;background:#20284b;border:1px solid #394578;border-radius:30px;padding:7px 11px;font-size:12px;font-weight:700}
+.hero{margin:30px 0 24px}.eyebrow{color:var(--cyan);font-weight:800;font-size:12px;letter-spacing:1.7px;text-transform:uppercase}.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.04;letter-spacing:-2px;margin:12px 0}.grad{background:linear-gradient(90deg,#8fa0ff,#50dfd0);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);max-width:650px;line-height:1.65;margin:0}
+.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,.8fr);gap:18px;align-items:start}.panel{background:linear-gradient(180deg,#131c2d,#101725);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 15px 40px #0002}.panel h2{font-size:16px;margin:0 0 14px}.muted{color:var(--muted)}.tabs{display:flex;gap:8px;margin-bottom:14px}.tab{background:#202a3d;color:#b9c4d8}.tab.active{background:#35427c;color:white}.drop{border:1px dashed #53628a;border-radius:15px;padding:24px;text-align:center;background:#151f32}.drop strong{display:block;margin:8px 0}.drop small{color:var(--muted)}.drop input{display:none}.urlrow{display:flex;gap:8px;margin-top:12px}.field{width:100%;background:#0c1422;border:1px solid #34425a;color:white;padding:11px 12px;border-radius:10px;outline:none}.field:focus{border-color:#8190ff}.preview{background:#060a12;border-radius:14px;min-height:260px;display:grid;place-items:center;overflow:hidden;position:relative;margin-top:15px}.preview video{display:block;max-width:100%;max-height:480px}.empty{text-align:center;color:#7f8ba2;padding:40px}.empty .big{font-size:38px}.controls{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}.time{font-variant-numeric:tabular-nums;color:#c7d0df;font-size:13px}
+label{display:block;font-size:12px;color:#aebbd0;font-weight:700;margin:13px 0 6px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.range{display:grid;grid-template-columns:1fr 90px;gap:10px;align-items:center}.range input{width:100%;accent-color:#7888ff}.smallbtn{padding:9px 12px;background:#25334a;font-size:12px}.primary{width:100%;margin-top:15px;padding:13px}.status{font-size:12px;color:var(--muted);line-height:1.5;margin-top:10px}.clips{display:grid;gap:9px;margin-top:12px}.clip{display:flex;justify-content:space-between;align-items:center;background:#0d1524;border:1px solid #29364d;padding:10px;border-radius:11px;font-size:13px}.pill{font-size:10px;color:#7fe3d8;background:#12312f;padding:5px 8px;border-radius:20px}
+.notice{margin-top:18px;padding:12px 14px;border-radius:12px;background:#17243a;border:1px solid #30466b;color:#bdcbe1;font-size:12px;line-height:1.55}.notice b{color:#fff}.footer{text-align:center;color:#71809a;font-size:12px;padding:28px 0}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.wrap{padding:15px}.top{margin-bottom:20px}.hero{margin:20px 0}.panel{padding:14px}}
+</style></head>
+<body><div class="wrap">
+<header class="top"><div class="brand"><div class="logo">✂</div>ClipForge <span class="grad">AI</span></div><div class="tag">FREE STUDIO · BETA</div></header>
+<section class="hero"><div class="eyebrow">Your content, multiplied</div><h1>Long videos in.<br><span class="grad">Short-form magic out.</span></h1><p>Create vertical clips, add subtitles and style your content for social platforms. Start with a video upload or a direct video file link.</p></section>
+<div class="layout">
+<section class="panel">
+<h2>① Add your video</h2>
+<div class="tabs"><button class="tab active" id="uploadTab">Upload video</button><button class="tab" id="linkTab">Paste a link</button></div>
+<div id="uploadArea" class="drop"><div style="font-size:30px">⬆</div><strong>Drop a video here or browse files</strong><small>MP4, WebM or MOV · video stays in your browser</small><label for="file" style="display:inline-block;margin-top:14px;background:#35427c;padding:10px 15px;border-radius:10px;color:white;cursor:pointer">Choose video</label><input id="file" type="file" accept="video/*"></div>
+<div id="linkArea" hidden><div class="urlrow"><input id="videoUrl" class="field" placeholder="https://example.com/video.mp4"><button id="loadUrl">Load</button></div><p class="status">Use a direct MP4/WebM file URL that allows browser playback (CORS). YouTube, TikTok and social post links need a separate authorized integration.</p></div>
+<div class="preview" id="preview"><div class="empty"><div class="big">▣</div><b>Your video preview appears here</b><p class="muted">Add a video to get started</p></div></div>
+<div class="controls"><span class="time" id="duration">No video loaded</span><button class="smallbtn" id="playBtn" disabled>▶ Play / Pause</button></div>
+<div class="notice"><b>Privacy:</b> Uploaded files are processed locally in this prototype and are not sent to a server.</div>
+</section>
+<aside class="panel">
+<h2>② Customize your clips</h2>
+<label>Clip start (seconds)</label><div class="range"><input id="start" type="range" min="0" max="60" value="0" disabled><input id="startNum" class="field" type="number" min="0" value="0"></div>
+<label>Clip end (seconds)</label><div class="range"><input id="end" type="range" min="1" max="60" value="30" disabled><input id="endNum" class="field" type="number" min="1" value="30"></div>
+<div class="two"><div><label>Aspect ratio</label><select id="ratio" class="field"><option value="9:16">9:16 · Shorts/Reels</option><option value="1:1">1:1 · Square</option><option value="16:9">16:9 · Landscape</option></select></div><div><label>Caption position</label><select id="position" class="field"><option value="bottom">Bottom</option><option value="middle">Middle</option><option value="top">Top</option></select></div></div>
+<label>Subtitle text</label><textarea id="caption" class="field" rows="3" placeholder="Type your caption here. Add line breaks where you want them."></textarea>
+<div class="two"><div><label>Caption style</label><select id="style" class="field"><option value="bold">Bold white + shadow</option><option value="box">Dark caption box</option><option value="yellow">Yellow highlight</option></select></div><div><label>Video title</label><input id="title" class="field" placeholder="My best moment"></div></div>
+<button class="primary" id="export" disabled>✦ Export this clip</button>
+<div class="status" id="exportStatus">Add a video to enable exporting. Export is rendered in your browser as a WebM file.</div>
+<div class="clips" id="clipList"></div>
+<div class="notice"><b>AI features roadmap:</b> Automatic highlight detection, speech-to-text subtitles, speaker tracking and smart reframing need a connected AI processing backend. This starter includes manual clipping and styled caption export; it does not pretend those AI jobs have run.</div>
+</aside></div>
+<div class="footer">ClipForge AI · Free browser-based starter · Use videos you own or have permission to edit.</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);let video=null,objectUrl=null,clipCount=0;
+const file=$('file'),preview=$('preview');
+function setTab(which){$('uploadTab').classList.toggle('active',which==='upload');$('linkTab').classList.toggle('active',which==='link');$('uploadArea').hidden=which!=='upload';$('linkArea').hidden=which!=='link'}
+$('uploadTab').onclick=()=>setTab('upload');$('linkTab').onclick=()=>setTab('link');
+function attach(src,isBlob=false){if(video){video.pause();video.remove()}video=document.createElement('video');video.src=src;video.controls=true;video.playsInline=true;video.preload='metadata';video.crossOrigin='anonymous';preview.innerHTML='';preview.appendChild(video);
+video.onloadedmetadata=()=>{let d=video.duration;if(!isFinite(d))d=0;$('duration').textContent=`${fmt(d)} total duration`;$('start').disabled=$('end').disabled=false;$('start').max=Math.max(0,Math.floor(d-1));$('end').max=Math.max(1,Math.floor(d));$('end').value=Math.min(30,Math.floor(d)||30);$('endNum').value=$('end').value;$('export').disabled=false;syncTimes();};
+video.onerror=()=>{$('exportStatus').textContent='Could not load this video. Try a local MP4/WebM file or a direct URL that permits cross-origin playback.'}
+}
+function fmt(s){s=Math.max(0,Math.floor(Number(s)||0));return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`}
+file.onchange=()=>{const f=file.files[0];if(!f)return;if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl=URL.createObjectURL(f);attach(objectUrl,true)};
+$('loadUrl').onclick=()=>{let u=$('videoUrl').value.trim();if(!/^https?:\/\//i.test(u)){alert('Enter a valid direct http(s) video file URL.');return}attach(u)};
+$('playBtn').onclick=()=>{if(video){video.paused?video.play():video.pause()}};
+function syncTimes(){let a=Math.max(0,Number($('startNum').value)||0),b=Math.max(a+1,Number($('endNum').value)||1);if(video&&isFinite(video.duration)){a=Math.min(a,video.duration-1);b=Math.min(b,video.duration)}$('startNum').value=a;$('endNum').value=b;$('start').value=a;$('end').value=b}
+$('start').oninput=()=>{$('startNum').value=$('start').value};$('end').oninput=()=>{$('endNum').value=$('end').value};$('startNum').onchange=syncTimes;$('endNum').onchange=syncTimes;
+function dimensions(){let r=$('ratio').value;if(r==='9:16')return [720,1280];if(r==='1:1')return [1080,1080];return [1280,720]}
+$('export').onclick=async()=>{if(!video||!video.duration)return;let start=Number($('startNum').value),end=Number($('endNum').value);if(end<=start){alert('Clip end must be after clip start.');return}
+const btn=$('export'),status=$('exportStatus');btn.disabled=true;status.textContent='Preparing your clip… keep this tab open.';
+try{
+const [w,h]=dimensions(),canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d');const stream=canvas.captureStream(30);
+let mediaStream=video.captureStream?video.captureStream():video.mozCaptureStream?video.mozCaptureStream():null;
+if(mediaStream)mediaStream.getAudioTracks().forEach(t=>stream.addTrack(t));
+const recorder=new MediaRecorder(stream,{mimeType:MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')?'video/webm;codecs=vp9,opus':'video/webm'});
+const chunks=[];recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+const done=new Promise(resolve=>recorder.onstop=resolve);
+const cap=$('caption').value.trim(),pos=$('position').value,style=$('style').value;
+function draw(){if(video.readyState>=2){ctx.fillStyle='#05070c';ctx.fillRect(0,0,w,h);let vw=video.videoWidth,vh=video.videoHeight,scale=Math.max(w/vw,h/vh),dw=vw*scale,dh=vh*scale;ctx.drawImage(video,(w-dw)/2,(h-dh)/2,dw,dh);
+if(cap){let font=Math.max(26,Math.round(w*.045));ctx.font=`900 ${font}px Arial`;ctx.textAlign='center';ctx.textBaseline='middle';let lines=cap.split('\n').slice(0,4),lineH=font*1.25,y=pos==='top'?h*.17:pos==='middle'?h*.5:h*.82; if(style==='box'){let widest=Math.max(...lines.map(x=>ctx.measureText(x).width));ctx.fillStyle='rgba(0,0,0,.72)';ctx.fillRect((w-widest)/2-20,y-lines.length*lineH/2-10,widest+40,lines.length*lineH+20)}
+lines.forEach((line,i)=>{let yy=y+(i-(lines.length-1)/2)*lineH;if(style==='yellow'){ctx.fillStyle='#ffe45e';ctx.strokeStyle='#111';ctx.lineWidth=5;ctx.strokeText(line,w/2,yy);ctx.fillText(line,w/2,yy)}else{ctx.fillStyle='white';ctx.shadowColor='black';ctx.shadowBlur=8;ctx.fillText(line,w/2,yy);ctx.shadowBlur=0}})}
+}}
+let raf;const render=()=>{draw();if(!video.paused&&!video.ended)raf=requestAnimationFrame(render)};video.pause();video.currentTime=start;await new Promise(res=>video.onseeked=res);recorder.start();render();await video.play();
+await new Promise(resolve=>{const check=()=>{if(video.currentTime>=end||video.ended){video.pause();cancelAnimationFrame(raf);resolve()}else requestAnimationFrame(check)};check()});
+recorder.stop();await done;stream.getTracks().forEach(t=>t.stop());const blob=new Blob(chunks,{type:'video/webm'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(($('title').value||'clipforge-clip').replace(/[^a-z0-9-_]/gi,'-'))+'.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);clipCount++;const item=document.createElement('div');item.className='clip';item.innerHTML=`<span>Clip ${clipCount} · ${fmt(start)}–${fmt(end)}</span><span class="pill">EXPORTED</span>`;$('clipList').prepend(item);status.textContent='Export complete. Your WebM clip has been downloaded.';
+}catch(e){status.textContent='Export failed: '+e.message+'. Try Chrome and a local MP4/WebM file.'}
+finally{btn.disabled=false}
+};
+</script></body></html>
